@@ -1,0 +1,4 @@
+ALTER TABLE tours
+    ADD COLUMN is_favorites TINYINT(1) NOT NULL DEFAULT 0;
+
+

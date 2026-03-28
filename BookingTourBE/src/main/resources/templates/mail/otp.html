@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mã xác thực OTP</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f6f8fb; margin:0; padding:0; }
+        .container { max-width: 640px; margin: 24px auto; background: #ffffff; border-radius: 10px; box-shadow: 0 6px 24px rgba(0,0,0,0.06); overflow: hidden; }
+        .header { background: linear-gradient(90deg, #1e88e5, #42a5f5); padding: 24px; color: white; }
+        .brand { font-size: 20px; font-weight: 700; letter-spacing: 0.5px; }
+        .content { padding: 24px; color: #333; }
+        .greeting { font-size: 16px; margin: 0 0 8px 0; }
+        .desc { font-size: 14px; color: #555; margin: 0 0 16px 0; }
+        .otp-box { text-align:center; background: #f0f7ff; border: 1px dashed #90caf9; border-radius: 8px; padding: 16px; margin: 16px 0; }
+        .otp { font-size: 32px; font-weight: 800; letter-spacing: 6px; color: #1e88e5; }
+        .meta { font-size: 12px; color: #777; margin-top: 6px; }
+        .footer { background: #f7f9fc; padding: 16px 24px; font-size: 12px; color: #777; text-align: center; }
+        .btn { display:inline-block; background:#1e88e5; color:#fff; padding:10px 16px; border-radius:8px; text-decoration:none; font-weight:600; }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <div class="brand">Booking Tour - Xác nhận đặt lại mật khẩu</div>
+      </div>
+      <div class="content">
+        <p class="greeting">Xin chào <strong th:text="${fullName}">Khách hàng</strong>,</p>
+        <p class="desc">Chúng tôi nhận được yêu cầu đặt lại mật khẩu cho tài khoản của bạn.</p>
+        <div class="otp-box">
+          <div class="otp" th:text="${otp}">123456</div>
+          <div class="meta">Mã OTP có hiệu lực trong <strong th:text="${expireMinutes}">5</strong> phút.</div>
+        </div>
+        <p class="desc">Nếu không yêu cầu, vui lòng bỏ qua email này. Tuyệt đối không chia sẻ mã OTP với bất kỳ ai.</p>
+      </div>
+      <div class="footer">
+        © <span th:text="${year}">2025</span> Booking Tour. Bảo mật là ưu tiên hàng đầu của chúng tôi.
+      </div>
+    </div>
+  </body>
+  </html>
+
+
